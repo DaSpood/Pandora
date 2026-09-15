@@ -1,8 +1,8 @@
-import { Col, Container, Image, Row } from 'react-bootstrap';
-import type { OpeningSession } from '../../types/state';
-import type { Maybe } from '../../types/utils';
+import {Col, Container, Image, Row} from 'react-bootstrap';
+import type {OpeningSession} from '../../types/state';
+import type {Maybe} from '../../types/utils';
 import Chart from 'react-apexcharts';
-import type { ApexOptions } from 'apexcharts';
+import type {ApexOptions} from 'apexcharts';
 
 export default function ResultDisplay({
     session,
@@ -14,20 +14,22 @@ export default function ResultDisplay({
     const renderSimulationResultGraph = () => {
         if (!simulationResult?.length) return;
 
-        const uniquePoints = Array.from(new Set(simulationResult));
-        const firstQuartile = uniquePoints.sort((a, b) => a - b)[Math.round(uniquePoints.length / 4)];
-        const median = uniquePoints.sort((a, b) => a - b)[Math.round(uniquePoints.length / 2)];
-        const thirdQuartile = uniquePoints.sort((a, b) => a - b)[Math.round(uniquePoints.length / 4) * 3];
-        const min = Math.min(...uniquePoints);
-        const avg = Math.round(uniquePoints.reduce((acc, val) => acc + val, 0) / uniquePoints.length);
-        const max = Math.max(...uniquePoints);
+        const sortedResults = simulationResult.sort((a, b) => a - b);
+
+        const firstQuartile = sortedResults[Math.round(sortedResults.length / 4)];
+        const median = sortedResults[Math.round(sortedResults.length / 2)];
+        const thirdQuartile = sortedResults[Math.round(sortedResults.length / 4) * 3];
+
+        const min = sortedResults[0];
+        const avg = Math.round(sortedResults.reduce((acc, val) => acc + val, 0) / sortedResults.length);
+        const max = sortedResults[sortedResults.length - 1];
 
         const series = [
             {
-                name: 'Boxes required to reach goal',
-                data: uniquePoints.map((x) => ({
+                name: 'Simulations with this result',
+                data: Array.from(new Set(sortedResults)).map((x) => ({
                     x: x,
-                    y: simulationResult.filter((val) => val === x).length,
+                    y: sortedResults.filter((val) => val === x).length,
                 })),
             },
         ];
@@ -37,7 +39,7 @@ export default function ResultDisplay({
                 text: `${new Intl.NumberFormat('en-US').format(simulationResult.length).replaceAll(',', ' ')} simulations`,
             },
             tooltip: {
-                enabled: false,
+                enabled: true,
             },
             chart: {
                 id: 'simulation-chart',
