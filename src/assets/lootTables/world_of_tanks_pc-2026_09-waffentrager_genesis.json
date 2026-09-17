@@ -1,0 +1,285 @@
+{
+    "game": "World Of Tanks PC",
+    "eventName": "Waffenträger: Genesis",
+    "startDate": "2026-09-18",
+    "endDate": "2026-09-30",
+    "recursive": false,
+    "autoOpenRecursive": false,
+    "author": "DaSpood",
+    "source": "'https://worldoftanks.asia/ko/news/specials/waffentrager-2026-bundles/', hover on items for individual drop rates",
+    "notes": "",
+    "lootboxes": [
+        {
+            "name": "Module",
+            "pictureUrl": "images/lootboxes/2026_09-module.png",
+            "purchasable": true,
+            "mainPrizeHardPity": 50,
+            "mainPrizeDuplicates": "remove",
+            "secondaryPrizeDuplicates": "allowed",
+            "lootSlots": [
+                {
+                    "alias": "Guaranteed slot 1 (Credits, Crew books)",
+                    "dropRate": 1,
+                    "contentType": "filler",
+                    "lootGroups": [
+                        {
+                            "alias": "Credits, Crew books",
+                            "dropRate": 1,
+                            "lootDrops": [
+                                {
+                                    "name": "credits",
+                                    "pictureUrl": "images/resources/credits.png",
+                                    "dropRate": 0.4,
+                                    "amount": 100000
+                                },
+                                {
+                                    "name": "credits",
+                                    "pictureUrl": "images/resources/credits.png",
+                                    "dropRate": 0.075,
+                                    "amount": 250000
+                                },
+                                {
+                                    "name": "credits",
+                                    "pictureUrl": "images/resources/credits.png",
+                                    "dropRate": 0.025,
+                                    "amount": 500000
+                                },
+                                {
+                                    "name": "crew book: universal booklet",
+                                    "pictureUrl": "images/resources/crew-booklet.png",
+                                    "dropRate": 0.4,
+                                    "amount": 1
+                                },
+                                {
+                                    "name": "crew book: universal guide",
+                                    "pictureUrl": "images/resources/crew-guide.png",
+                                    "dropRate": 0.075,
+                                    "amount": 1
+                                },
+                                {
+                                    "name": "crew book: universal manual",
+                                    "pictureUrl": "images/resources/crew-manual.png",
+                                    "dropRate": 0.025,
+                                    "amount": 1
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "alias": "Guaranteed slot 2 (Personal reserves, Missions for x5 XP)",
+                    "dropRate": 1,
+                    "contentType": "filler",
+                    "lootGroups": [
+                        {
+                            "alias": "Personal reserves, Premium account",
+                            "dropRate": 1,
+                            "lootDrops": [
+                                {
+                                    "name": "personal reserve: +200% free & crew xp",
+                                    "pictureUrl": "images/resources/reserve-crew-free-xp.png",
+                                    "dropRate": 0.32,
+                                    "amount": 1
+                                },
+                                {
+                                    "name": "personal reserve: +50% combat xp",
+                                    "pictureUrl": "images/resources/reserve-combat-xp.png",
+                                    "dropRate": 0.33,
+                                    "amount": 1
+                                },
+                                {
+                                    "name": "personal reserve: +50% credits",
+                                    "pictureUrl": "images/resources/reserve-credits.png",
+                                    "dropRate": 0.1,
+                                    "amount": 1
+                                },
+                                {
+                                    "name": "missions for x5 XP",
+                                    "pictureUrl": "images/resources/x5.png",
+                                    "dropRate": 0.18,
+                                    "amount": 3
+                                },
+                                {
+                                    "name": "missions for x5 XP",
+                                    "pictureUrl": "images/resources/x5.png",
+                                    "dropRate": 0.05,
+                                    "amount": 6
+                                },
+                                {
+                                    "name": "missions for x5 XP",
+                                    "pictureUrl": "images/resources/x5.png",
+                                    "dropRate": 0.02,
+                                    "amount": 9
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "alias": "Filler slot 1 (Gold, Free XP)",
+                    "dropRate": 0.2,
+                    "contentType": "filler",
+                    "lootGroups": [
+                        {
+                            "alias": "Gold, Free XP",
+                            "dropRate": 1,
+                            "lootDrops": [
+                                {
+                                    "name": "gold",
+                                    "pictureUrl": "images/resources/gold.png",
+                                    "dropRate": 0.2,
+                                    "amount": 250
+                                },
+                                {
+                                    "name": "gold",
+                                    "pictureUrl": "images/resources/gold.png",
+                                    "dropRate": 0.1,
+                                    "amount": 500
+                                },
+                                {
+                                    "name": "free xp",
+                                    "pictureUrl": "images/resources/free-xp.png",
+                                    "dropRate": 0.55,
+                                    "amount": 7000
+                                },
+                                {
+                                    "name": "free xp",
+                                    "pictureUrl": "images/resources/free-xp.png",
+                                    "dropRate": 0.134,
+                                    "amount": 20000
+                                },
+                                {
+                                    "name": "free xp",
+                                    "pictureUrl": "images/resources/free-xp.png",
+                                    "dropRate": 0.01,
+                                    "amount": 40000
+                                },
+                                {
+                                    "name": "free xp",
+                                    "pictureUrl": "images/resources/free-xp.png",
+                                    "dropRate": 0.005,
+                                    "amount": 80000
+                                },
+                                {
+                                    "name": "free xp",
+                                    "pictureUrl": "images/resources/free-xp.png",
+                                    "dropRate": 0.001,
+                                    "amount": 250000
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "alias": "Tanks",
+                    "dropRate": 0.02,
+                    "contentType": "main",
+                    "lootGroups": [
+                        {
+                            "alias": "Tanks",
+                            "dropRate": 1,
+                            "lootDrops": [
+                                {
+                                    "name": "Vz. 62 Jasan",
+                                    "displayPriority": 9,
+                                    "pictureUrl": "images/tanks/czech-Cz39_STMP_Vz_62_Jasan.png",
+                                    "dropRate": 0.1,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 9900
+                                    }
+                                },
+                                {
+                                    "name": "Ambassador",
+                                    "displayPriority": 9,
+                                    "pictureUrl": "images/tanks/sweden-S37_Ambassador.png",
+                                    "dropRate": 0.1,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 10950
+                                    }
+                                },
+                                {
+                                    "name": "Husarz",
+                                    "displayPriority": 8,
+                                    "pictureUrl": "images/tanks/poland-Pl39_Husarz.png",
+                                    "dropRate": 0.15,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 8400
+                                    }
+                                },
+                                {
+                                    "name": "SPHT",
+                                    "displayPriority": 9,
+                                    "pictureUrl": "images/tanks/usa-A178_SPHT.png",
+                                    "dropRate": 0.1,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 11050
+                                    }
+                                },
+                                {
+                                    "name": "Buryan",
+                                    "displayPriority": 9,
+                                    "pictureUrl": "images/tanks/ussr-R231_Buryan.png",
+                                    "dropRate": 0.1,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 10900
+                                    }
+                                },
+                                {
+                                    "name": "Terrifiant",
+                                    "displayPriority": 9,
+                                    "pictureUrl": "images/tanks/france-F139_Terrifiant.png",
+                                    "dropRate": 0.15,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 11050
+                                    }
+                                },
+                                {
+                                    "name": "Kpz. Erich Konzept I",
+                                    "displayPriority": 9,
+                                    "pictureUrl": "images/tanks/germany-G165_Erich_Konzept_I.png",
+                                    "dropRate": 0.15,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 9900
+                                    }
+                                },
+                                {
+                                    "name": "WZ-120G FT",
+                                    "displayPriority": 9,
+                                    "pictureUrl": "images/tanks/china-Ch40_WZ120G_FT.png",
+                                    "dropRate": 0.15,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 9850
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

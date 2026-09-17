@@ -1,4 +1,9 @@
-# V1.2.4
+# v1.2.5
+
+- Add loot table for WoT PC's Waffenträger: Genesis event
+- Fix quartiles calculations in the simulation view
+
+# v1.2.4
 
 - Add loot table for WoT PC's ASIA-exclusive Vault Of Whispers event
 
