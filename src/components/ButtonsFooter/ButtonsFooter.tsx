@@ -25,6 +25,8 @@ export default function ButtonsFooter({
     onStopAutoOpen,
     onOpenAll,
     onSimulate,
+    openAmount,
+    setOpenAmount,
 }: {
     session: OpeningSession;
     selectedLootboxName: string;
@@ -38,13 +40,15 @@ export default function ButtonsFooter({
     onStopAutoOpen: () => void;
     onOpenAll: () => void;
     onSimulate: () => void;
+    openAmount: number;
+    setOpenAmount: (newAmount: number) => void;
 }) {
     const getOpenButtonLabel = (): string => {
         if (session.simulatorConfig.openingMode === 'until' && currentlySimulating) return 'Simulating...';
         if (session.simulatorConfig.openingMode === 'until' && !currentlySimulating) return 'Simulate';
         if (currentlyOpeningAll) return 'Opening...';
         if (currentlyAutoOpening) return 'Stop';
-        return 'Open';
+        return `Open ${openAmount}`;
     };
 
     const getOpenButtonAction = (): (() => void) => {
@@ -86,12 +90,13 @@ export default function ButtonsFooter({
                         >
                             {getOpenButtonLabel()}
                         </Button>
-                        {session.simulatorConfig.openingMode === 'budget' &&
+                        {session.simulatorConfig.openingMode !== 'until' &&
                             !currentlyAutoOpening &&
                             !currentlyOpeningAll && (
                                 <>
                                     <DropdownToggle
                                         disabled={
+                                            session.simulatorConfig.openingMode === 'budget' &&
                                             Object.values(session.lootboxPendingCounters).reduce(
                                                 (acc, val) => acc + val,
                                                 0,
@@ -99,8 +104,15 @@ export default function ButtonsFooter({
                                         }
                                     />
                                     <DropdownMenu>
-                                        <DropdownItem onClick={onAutoOpen}>Auto-open 1 by 1</DropdownItem>
-                                        <DropdownItem onClick={onOpenAll}>Auto-open everything</DropdownItem>
+                                        <DropdownItem onClick={() => setOpenAmount(1)}>x1</DropdownItem>
+                                        <DropdownItem onClick={() => setOpenAmount(5)}>x5</DropdownItem>
+                                        <DropdownItem onClick={() => setOpenAmount(10)}>x10</DropdownItem>
+                                        {session.simulatorConfig.openingMode === 'budget' && (
+                                            <DropdownItem onClick={onAutoOpen}>Auto-open ({openAmount}/s)</DropdownItem>
+                                        )}
+                                        {session.simulatorConfig.openingMode === 'budget' && (
+                                            <DropdownItem onClick={onOpenAll}>Open everything</DropdownItem>
+                                        )}
                                     </DropdownMenu>
                                 </>
                             )}

@@ -1,15 +1,17 @@
-import {Col, Container, Image, Row} from 'react-bootstrap';
-import type {OpeningSession} from '../../types/state';
-import type {Maybe} from '../../types/utils';
+import { Col, Container, Image, Row } from 'react-bootstrap';
+import type { OpeningResult, OpeningSession } from '../../types/state';
+import type { Maybe } from '../../types/utils';
 import Chart from 'react-apexcharts';
-import type {ApexOptions} from 'apexcharts';
+import type { ApexOptions } from 'apexcharts';
 
 export default function ResultDisplay({
     session,
     simulationResult,
+    lastResult,
 }: {
     session: OpeningSession;
     simulationResult: Maybe<number[]>;
+    lastResult: OpeningResult[];
 }) {
     const renderSimulationResultGraph = () => {
         if (!simulationResult?.length) return;
@@ -112,32 +114,62 @@ export default function ResultDisplay({
         );
     };
 
+    const renderResults = (results: OpeningResult[]) => {
+        const aggregatedDrops =
+            results.length === 1
+                ? results[0].drops.map((drop) => ({
+                      name: drop.lootTableBranch.drop.name,
+                      amount: drop.amount,
+                      rarityInUi: drop.rarityInUi,
+                  }))
+                : [];
+
+        if (results.length > 1) {
+            results
+                .flatMap((result) => result.drops)
+                .forEach((resultDrop) => {
+                    const knownDrop = aggregatedDrops.find(
+                        (drop) => drop.name === resultDrop.lootTableBranch.drop.name,
+                    );
+                    if (knownDrop) {
+                        knownDrop.amount += resultDrop.amount;
+                    } else {
+                        aggregatedDrops.push({
+                            name: resultDrop.lootTableBranch.drop.name,
+                            amount: resultDrop.amount,
+                            rarityInUi: resultDrop.rarityInUi,
+                        });
+                    }
+                });
+        }
+
+        return aggregatedDrops.map((drop, idx) => (
+            <Col key={idx} className="col-4 col-lg-2">
+                <Container
+                    className={`h-100 d-flex flex-column justify-content-between p-2 bg-gradient rounded text-center ${drop.rarityInUi === 'main' ? 'border border-warning' : ''} ${drop.rarityInUi === 'secondary' ? 'border border-info' : ''}`}
+                >
+                    <Image
+                        src={
+                            session.referenceLootTableUniqueDrops[drop.name]?.drop.pictureUrl ||
+                            'images/default-loot-icon.png'
+                        }
+                        alt={drop.name}
+                        className="object-fit-contain flex-grow-1"
+                    />
+                    <p>
+                        {drop.amount}x {drop.name}
+                    </p>
+                </Container>
+            </Col>
+        ));
+    };
+
     return (
         <Container fluid>
             <Row className="d-flex justify-content-center">
                 {simulationResult && renderSimulationResultGraph()}
-                {session.history.length > 0 &&
-                    !simulationResult &&
-                    session.history[session.history.length - 1].drops.map((drop, idx) => (
-                        <Col key={idx} className="col-4 col-lg-2">
-                            <Container
-                                className={`h-100 d-flex flex-column justify-content-between p-2 bg-gradient rounded text-center ${drop.rarityInUi === 'main' ? 'border border-warning' : ''} ${drop.rarityInUi === 'secondary' ? 'border border-info' : ''}`}
-                            >
-                                <Image
-                                    src={
-                                        session.referenceLootTableUniqueDrops[drop.lootTableBranch.drop.name]?.drop
-                                            .pictureUrl || 'images/default-loot-icon.png'
-                                    }
-                                    alt={drop.lootTableBranch.drop.name}
-                                    className="object-fit-contain flex-grow-1"
-                                />
-                                <p>
-                                    {drop.amount}x {drop.lootTableBranch.drop.name}
-                                </p>
-                            </Container>
-                        </Col>
-                    ))}
-                {session.history.length == 0 && !simulationResult && (
+                {lastResult.length > 0 && !simulationResult && renderResults(lastResult)}
+                {lastResult.length == 0 && !simulationResult && (
                     <p className="d-block d-lg-none text-center">
                         This app is not intended to be used on a mobile device. If the "open" button is hidden, you can
                         zoom-in, scroll down and zoom-out to collapse the browser's search bar and display the whole

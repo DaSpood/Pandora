@@ -2,7 +2,7 @@ import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import LootTableLoader from './components/LootTableLoader/LootTableLoader.tsx';
 import { useEffect, useState } from 'react';
-import type { OpeningSession, SessionConfiguration } from './types/state';
+import type { OpeningResult, OpeningSession, SessionConfiguration } from './types/state';
 import type { Maybe } from './types/utils';
 import { Container } from 'react-bootstrap';
 import {
@@ -35,6 +35,8 @@ export default function App() {
     const [workers, setWorkers] = useState<Maybe<Worker>[]>([]);
     const [workerResults, setWorkersResults] = useState<Maybe<number[]>[]>([]);
     const [simulationResult, setSimulationResult] = useState<Maybe<number[]>>(undefined);
+    const [openAmount, setOpenAmount] = useState<number>(1);
+    const [lastResult, setLastResult] = useState<OpeningResult[]>([]);
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // DIRECT ACTIONS
@@ -115,6 +117,8 @@ export default function App() {
         setWorkers([]);
         setWorkersResults([]);
         setSimulationResult(undefined);
+        setOpenAmount(1);
+        setLastResult([]);
     };
 
     const openSelectedLootbox = () => {
@@ -123,20 +127,28 @@ export default function App() {
 
         const passedState = JSON.parse(JSON.stringify(session)) as OpeningSession;
 
-        // Auto-purchase new box in 'unlimited' mode.
-        if (passedState.lootboxPendingCounters[selectedBox] === 0) {
-            if (session.simulatorConfig.openingMode === 'unlimited') {
-                passedState.lootboxPurchasedCounters[selectedBox]++;
-                passedState.lootboxPendingCounters[selectedBox]++;
-            } else {
-                console.error(
-                    'Invalid state: "Open" button should be disabled if no boxes in inventory and not "unlimited" mode',
-                );
-                return;
+        let newState = passedState;
+        const actualOpenAmount =
+            session.simulatorConfig.openingMode === 'unlimited'
+                ? openAmount
+                : Math.min(openAmount, passedState.lootboxPendingCounters[selectedBox]);
+        for (let i = 0; i < actualOpenAmount; i++) {
+            // Auto-purchase new box in 'unlimited' mode.
+            if (passedState.lootboxPendingCounters[selectedBox] === 0) {
+                if (session.simulatorConfig.openingMode === 'unlimited') {
+                    passedState.lootboxPurchasedCounters[selectedBox]++;
+                    passedState.lootboxPendingCounters[selectedBox]++;
+                } else {
+                    console.error(
+                        'Invalid state: "Open" button should be disabled if no boxes in inventory and not "unlimited" mode',
+                    );
+                    return;
+                }
             }
+            newState = openOneAndUpdateState(passedState, selectedBox);
         }
 
-        const newState = openOneAndUpdateState(passedState, selectedBox);
+        setLastResult(newState.history.slice(-actualOpenAmount));
         setSession(newState);
     };
 
@@ -262,7 +274,7 @@ export default function App() {
                 const passedState = JSON.parse(JSON.stringify(session)) as OpeningSession;
                 const newState = openOneAndUpdateState(passedState, selectedBox);
                 setSession(newState);
-            }, 1_500);
+            }, 1_000 / openAmount);
         } else {
             clearInterval(autoOpeningInterval);
         }
@@ -361,7 +373,7 @@ export default function App() {
                         <InfoHeader session={session} onOpenStatsPanel={onOpenStatsPanel} />
                     </Container>
                     <Container fluid className="d-flex align-items-center flex-grow-1 overflow-y-auto">
-                        <ResultDisplay session={session} simulationResult={simulationResult} />
+                        <ResultDisplay session={session} simulationResult={simulationResult} lastResult={lastResult} />
                     </Container>
                     <Container fluid className="d-flex align-items-center">
                         <LootboxSelector
@@ -385,6 +397,8 @@ export default function App() {
                             onStopAutoOpen={onStopAutoOpen}
                             onOpenAll={onOpenAll}
                             onSimulate={onSimulate}
+                            openAmount={openAmount}
+                            setOpenAmount={setOpenAmount}
                         />
                     </Container>
                     {/* Dynamic layout */}
