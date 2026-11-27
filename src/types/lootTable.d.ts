@@ -99,6 +99,10 @@ export interface Lootbox {
      */
     purchasable: boolean;
     /**
+     * A list of bundle sizes to allow quick-purchases in "budget" mode.
+     */
+    bundles: number[];
+    /**
      * How many of this lootbox can the player open before they are guaranteed that the next one contains a drop from
      * the main prize slot.
      *

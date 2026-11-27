@@ -58,6 +58,10 @@ export const validateOptionalPositiveInt = (obj: unknown): boolean => {
     return !obj || (typeof obj === 'number' && Number.isInteger(obj) && obj >= 0);
 };
 
+export const validateOptionalStrictlyPositiveIntArray = (obj: unknown): boolean => {
+    return !obj || (Array.isArray(obj) && !obj.some((item) => !validateRequiredStrictlyPositiveInt(item)));
+};
+
 // Loot table structure
 
 export const validateLootDropSubstitute = (substitute: Maybe<LootDropSubstitute>, fieldName?: string): string[] => {
@@ -220,6 +224,9 @@ export const validateLootbox = (box: Lootbox, selfIndex: number): string[] => {
     }
     if (!validateRequiredBoolean(box.purchasable)) {
         errors.push(`${prefix}.purchasable is invalid`);
+    }
+    if (!validateOptionalStrictlyPositiveIntArray(box.bundles)) {
+        errors.push(`${prefix}.bundles is invalid`);
     }
     if (!validateOptionalStrictlyPositiveInt(box.mainPrizeHardPity)) {
         errors.push(`${prefix}.mainPrizeHardPity is invalid`);

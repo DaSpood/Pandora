@@ -50,7 +50,12 @@ export default function PurchaseModal({
         setPurchases(newCart);
     };
 
-    const purchase = async () => {
+    const quickPurchase = (lootboxName: string, amount: number) => {
+        onPurchase({ [lootboxName]: amount });
+        onClosePurchaseModal();
+    };
+
+    const purchase = () => {
         onPurchase(purchases);
         onClosePurchaseModal();
     };
@@ -74,34 +79,64 @@ export default function PurchaseModal({
                         {session.referenceLootTable.lootboxes
                             .filter((lootbox: Lootbox) => (displayNonPurchasable ? true : lootbox.purchasable))
                             .map((lootbox: Lootbox, idx: number) => (
-                                <ListGroupItem
-                                    key={idx}
-                                    className="d-flex flex-row justify-content-between text-center p-2"
-                                >
-                                    <Col className="col-2">
-                                        <Image
-                                            src={lootbox.pictureUrl || 'images/default-loot-box.png'}
-                                            alt={lootbox.name}
-                                            className="object-fit-contain flex-grow-1 w-100 h-100"
-                                        />
-                                    </Col>
-                                    <Col className="flex-grow-1 d-flex flex-column justify-content-center">
-                                        <p>{lootbox.name}</p>
-                                    </Col>
-                                    <Col className="col-2 d-flex flex-column justify-content-center">
-                                        <FormControl
-                                            type="number"
-                                            value={
-                                                Object.keys(purchases).includes(lootbox.name)
-                                                    ? purchases[lootbox.name]
-                                                    : 0
-                                            }
-                                            onChange={(e) =>
-                                                onChange(lootbox.name, e.target.value as unknown as number)
-                                            }
-                                        />
-                                    </Col>
-                                </ListGroupItem>
+                                <>
+                                    {lootbox.bundles &&
+                                        lootbox.bundles.map((amount: number, idx2: number) => (
+                                            <ListGroupItem
+                                                key={`${idx}_bundle_${idx2}`}
+                                                className="d-flex flex-row justify-content-between text-center p-2"
+                                            >
+                                                <Col className="col-2">
+                                                    <Image
+                                                        src={lootbox.pictureUrl || 'images/default-loot-box.png'}
+                                                        alt={lootbox.name}
+                                                        className="object-fit-contain flex-grow-1 w-100 h-100"
+                                                    />
+                                                </Col>
+                                                <Col className="flex-grow-1 d-flex flex-column justify-content-center">
+                                                    <p>{lootbox.name}</p>
+                                                </Col>
+                                                <Col className="col-2 d-flex flex-column justify-content-center">
+                                                    <Button
+                                                        variant="primary"
+                                                        type="button"
+                                                        onClick={() => quickPurchase(lootbox.name, amount)}
+                                                        className="icon-button"
+                                                    >
+                                                        {amount}
+                                                    </Button>
+                                                </Col>
+                                            </ListGroupItem>
+                                        ))}
+                                    <ListGroupItem
+                                        key={idx}
+                                        className="d-flex flex-row justify-content-between text-center p-2"
+                                    >
+                                        <Col className="col-2">
+                                            <Image
+                                                src={lootbox.pictureUrl || 'images/default-loot-box.png'}
+                                                alt={lootbox.name}
+                                                className="object-fit-contain flex-grow-1 w-100 h-100"
+                                            />
+                                        </Col>
+                                        <Col className="flex-grow-1 d-flex flex-column justify-content-center">
+                                            <p>{lootbox.name}</p>
+                                        </Col>
+                                        <Col className="col-2 d-flex flex-column justify-content-center">
+                                            <FormControl
+                                                type="number"
+                                                value={
+                                                    Object.keys(purchases).includes(lootbox.name)
+                                                        ? purchases[lootbox.name]
+                                                        : 0
+                                                }
+                                                onChange={(e) =>
+                                                    onChange(lootbox.name, e.target.value as unknown as number)
+                                                }
+                                            />
+                                        </Col>
+                                    </ListGroupItem>
+                                </>
                             ))}
                     </ListGroup>
                 </Container>
