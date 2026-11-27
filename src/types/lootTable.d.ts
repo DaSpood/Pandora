@@ -364,6 +364,17 @@ export interface LootDrop {
      * In all cases where `substitute` is not mandatory, it is forbidden.
      */
     substitute?: LootDropSubstitute;
+
+    // The following field(s) are set by the duplicate handling to keep track of the original drops after substitution.
+    // They are not to be filled by the Loot Table.
+
+    /**
+     * The name of the original drop, before substitution.
+     *
+     * If this field is defined, it means the drop is currently a substitute. If it is undefined, the drop is in its
+     * original state.
+     */
+    preSubstitutionName?: string;
 }
 
 /**

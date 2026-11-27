@@ -147,6 +147,15 @@ export const newSession = (rawTable: string, checksum: string): OpeningSession =
             },
             {} as Record<string, number>,
         ),
+        aggregatedDuplicates: allLootDrops.reduce(
+            (acc, drop) => {
+                if (drop.isSubjectToDuplicationRules) {
+                    acc[drop.drop.name] = 0;
+                }
+                return acc;
+            },
+            {} as Record<string, number>,
+        ),
         history: [],
         simulatorConfig: {
             lootTableChecksum: checksum,
@@ -423,6 +432,7 @@ const postOpenPityHandling = (
 const handleReplaceIndividualDuplicateRule = (result: string, group: LootGroup): DuplicateHandlingMode => {
     // Replace matching loot table drop
     const lootDrop = group.lootDrops.find((drop) => drop.name === result)!;
+    lootDrop.preSubstitutionName = lootDrop.preSubstitutionName || result;
     lootDrop.name = lootDrop.substitute!.name;
     lootDrop.displayPriority = lootDrop.substitute!.displayPriority ?? 0;
     lootDrop.pictureUrl = lootDrop.substitute!.pictureUrl;
@@ -431,13 +441,7 @@ const handleReplaceIndividualDuplicateRule = (result: string, group: LootGroup):
 
     // Check if all group drops have been handled
     for (const drop of group.lootDrops) {
-        if (
-            drop.name !== drop.substitute!.name ||
-            drop.displayPriority !== lootDrop.substitute!.displayPriority ||
-            drop.pictureUrl !== drop.substitute!.pictureUrl ||
-            drop.overrideRarityInUi !== drop.substitute!.overrideRarityInUi ||
-            drop.amount !== drop.substitute!.amount
-        ) {
+        if (!drop.preSubstitutionName) {
             // There are still original drops
             return 'replace_individual';
         }
@@ -463,6 +467,7 @@ const handleReplaceAllDuplicationRule = (
 ): DuplicateHandlingMode => {
     // Replace matching loot table drop
     const lootDrop = group.lootDrops.find((drop) => drop.name === result)!;
+    lootDrop.preSubstitutionName = lootDrop.preSubstitutionName || result;
     lootDrop.name = substitute.name;
     lootDrop.displayPriority = substitute.displayPriority ?? 0;
     lootDrop.pictureUrl = substitute.pictureUrl;
@@ -471,13 +476,7 @@ const handleReplaceAllDuplicationRule = (
 
     // Check if all group drops have been handled
     for (const drop of group.lootDrops) {
-        if (
-            drop.name !== substitute.name ||
-            drop.displayPriority !== substitute.displayPriority ||
-            drop.pictureUrl !== substitute.pictureUrl ||
-            drop.overrideRarityInUi !== substitute.overrideRarityInUi ||
-            drop.amount !== substitute.amount
-        ) {
+        if (!drop.preSubstitutionName) {
             // There are still original drops
             return 'replace_all';
         }
@@ -522,6 +521,7 @@ const handleRemoveDuplicateRule = (
     // All drops have been dropped, reset drops and replace with substitutes, duplicate handling no longer required
     refGroup.lootDrops.forEach((drop) => {
         const substituteDrop: LootDrop = JSON.parse(JSON.stringify(drop));
+        substituteDrop.preSubstitutionName = drop.name;
         substituteDrop.name = globalSubstitute ? globalSubstitute.name : substituteDrop.substitute!.name;
         substituteDrop.displayPriority = globalSubstitute
             ? (globalSubstitute.displayPriority ?? 0)
@@ -659,6 +659,9 @@ export const openOneAndUpdateState = (session: OpeningSession, lootboxName: stri
         session.aggregatedResults[result.lootTableBranch.drop.name] += result.amount;
         if (Object.keys(session.lootboxPendingCounters).includes(result.lootTableBranch.drop.name)) {
             session.lootboxPendingCounters[result.lootTableBranch.drop.name]++;
+        }
+        if ((result.lootTableBranch.drop as LootDrop).preSubstitutionName) {
+            session.aggregatedDuplicates[(result.lootTableBranch.drop as LootDrop).preSubstitutionName!] += 1;
         }
     });
 

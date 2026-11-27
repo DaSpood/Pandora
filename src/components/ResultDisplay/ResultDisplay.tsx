@@ -3,6 +3,7 @@ import type { OpeningResult, OpeningSession } from '../../types/state';
 import type { Maybe } from '../../types/utils';
 import Chart from 'react-apexcharts';
 import type { ApexOptions } from 'apexcharts';
+import type { LootDrop } from '../../types/lootTable';
 
 export default function ResultDisplay({
     session,
@@ -121,6 +122,7 @@ export default function ResultDisplay({
                       name: drop.lootTableBranch.drop.name,
                       amount: drop.amount,
                       rarityInUi: drop.rarityInUi,
+                      preSubstitutionName: (drop.lootTableBranch.drop as LootDrop).preSubstitutionName,
                   }))
                 : [];
 
@@ -133,11 +135,18 @@ export default function ResultDisplay({
                     );
                     if (knownDrop) {
                         knownDrop.amount += resultDrop.amount;
+                        if (knownDrop.rarityInUi === 'filler') {
+                            knownDrop.rarityInUi = resultDrop.rarityInUi;
+                        }
+                        if (knownDrop.rarityInUi === 'secondary' && resultDrop.rarityInUi === 'main') {
+                            knownDrop.rarityInUi = 'main';
+                        }
                     } else {
                         aggregatedDrops.push({
                             name: resultDrop.lootTableBranch.drop.name,
                             amount: resultDrop.amount,
                             rarityInUi: resultDrop.rarityInUi,
+                            preSubstitutionName: undefined,
                         });
                     }
                 });
@@ -150,7 +159,9 @@ export default function ResultDisplay({
                 >
                     <Image
                         src={
-                            session.referenceLootTableUniqueDrops[drop.name]?.drop.pictureUrl ||
+                            (drop.preSubstitutionName
+                                ? session.referenceLootTableUniqueDrops[drop.preSubstitutionName]?.drop.pictureUrl
+                                : session.referenceLootTableUniqueDrops[drop.name]?.drop.pictureUrl) ||
                             'images/default-loot-icon.png'
                         }
                         alt={drop.name}

@@ -68,11 +68,19 @@ export interface OpeningSession {
     pityCounters: Record<string, { mainPity: number; secondaryPity: number }>;
     /**
      * For each LootDrop's name, the total amount obtained during the session.
+     * For prizes where duplication is not 'allowed', will always stop at 1.
      *
      * This will be updated as the session goes to allow for quick access in the UI. Other more specific session stats
      * will need to be computed as requested using the `history`.
      */
     aggregatedResults: Record<string, number>;
+    /**
+     * For each LootDrop's name where duplication is not 'allowed', the number of duplicates obtained.
+     *
+     * This will be updated as the session goes to allow for quick access in the UI. Other more specific session stats
+     * will need to be computed as requested using the `history`.
+     */
+    aggregatedDuplicates: Record<string, number>;
     /**
      * The complete history of all box opening results in this session
      */

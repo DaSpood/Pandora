@@ -3,6 +3,10 @@ import type { Maybe } from '../types/utils';
 
 // Primitives
 
+export const validateForbiddenField = (obj: unknown): boolean => {
+    return typeof obj === 'undefined';
+};
+
 export const validateRequiredString = (obj: unknown): boolean => {
     return typeof obj === 'string' && obj.trim().length > 0;
 };
@@ -113,8 +117,11 @@ export const validateLootDrop = (drop: Maybe<LootDrop>, selfIndex: number, expec
     }
     if (expectSubstitute) {
         errors.push(...validateLootDropSubstitute(drop.substitute).map((error) => `${prefix}.${error}`));
-    } else if (drop.substitute) {
+    } else if (!validateForbiddenField(drop.substitute)) {
         errors.push(`${prefix}.substitute should not be present`);
+    }
+    if (!validateForbiddenField(drop.preSubstitutionName)) {
+        errors.push(`${prefix}.preSubstitutionName should not be present`);
     }
 
     return errors;

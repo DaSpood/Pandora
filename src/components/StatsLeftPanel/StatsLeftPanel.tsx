@@ -17,7 +17,7 @@ import {
     OffcanvasTitle,
 } from 'react-bootstrap';
 import { useState } from 'react';
-import type { Lootbox } from '../../types/lootTable';
+import type { Lootbox, LootDrop } from '../../types/lootTable';
 
 export default function StatsLeftPanel({
     session,
@@ -112,12 +112,15 @@ export default function StatsLeftPanel({
                                         session.referenceLootTableUniqueDrops[a].priority || a.localeCompare(b),
                             )
                             .filter((rewardName) =>
-                                displayUnobtainedRewards ? true : session.aggregatedResults[rewardName] > 0,
+                                displayUnobtainedRewards
+                                    ? true
+                                    : session.aggregatedResults[rewardName] > 0 ||
+                                      session.aggregatedDuplicates[rewardName] > 0,
                             )
                             .map((rewardName, idx) => (
                                 <ListGroupItem
                                     key={idx}
-                                    className={`d-flex flex-row justify-content-between text-start gap-4 p-2 ${session.aggregatedResults[rewardName] === 0 ? 'text-danger' : ''}`}
+                                    className={`d-flex flex-row justify-content-between text-start gap-4 p-2 ${session.aggregatedResults[rewardName] === 0 && session.aggregatedDuplicates[rewardName] === 0 ? 'text-danger' : ''}`}
                                 >
                                     <Col className="col-2">
                                         <Image
@@ -138,6 +141,15 @@ export default function StatsLeftPanel({
                                             {new Intl.NumberFormat('en-US')
                                                 .format(session.aggregatedResults[rewardName])
                                                 .replaceAll(',', ' ')}
+                                            {rewardName in session.aggregatedDuplicates && (
+                                                <>
+                                                    &nbsp;(dupes:&nbsp;
+                                                    {new Intl.NumberFormat('en-US')
+                                                        .format(session.aggregatedDuplicates[rewardName])
+                                                        .replaceAll(',', ' ')}
+                                                    )
+                                                </>
+                                            )}
                                         </p>
                                     </Col>
                                 </ListGroupItem>
@@ -209,6 +221,16 @@ export default function StatsLeftPanel({
                                                         .format(drop.amount)
                                                         .replaceAll(',', ' ')}
                                                     x {drop.lootTableBranch.drop.name}
+                                                    {(drop.lootTableBranch.drop as LootDrop).preSubstitutionName && (
+                                                        <>
+                                                            &nbsp;(
+                                                            {
+                                                                (drop.lootTableBranch.drop as LootDrop)
+                                                                    .preSubstitutionName
+                                                            }
+                                                            )
+                                                        </>
+                                                    )}
                                                 </span>
                                             </li>
                                         ))}
