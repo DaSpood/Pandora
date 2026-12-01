@@ -1,0 +1,326 @@
+{
+    "game": "World Of Tanks PC",
+    "eventName": "Holiday Ops 2027",
+    "startDate": "2026-12-04",
+    "endDate": "2027-01-11",
+    "recursive": false,
+    "autoOpenRecursive": false,
+    "author": "DaSpood",
+    "source": "'https://worldoftanks.asia/ko/news/general-news/holiday-ops-2027-large-boxes/', hover mouse over drops",
+    "notes": "Cosmetics and Holiday Ops stuff not differentiated because no real compensation value. 3D styles too complicated to handle and they're a separate slot anyway so no big deal.",
+    "lootboxes": [
+        {
+            "name": "Large Box",
+            "pictureUrl": "images/lootboxes/2026_12-large_boxes.png",
+            "purchasable": true,
+            "bundles": [3, 11, 12, 25, 28, 75, 80, 160, 240],
+            "mainPrizeHardPity": 50,
+            "mainPrizeDuplicates": "remove",
+            "secondaryPrizeDuplicates": "remove",
+            "lootSlots": [
+                {
+                    "alias": "Guaranteed slot 1 (Resources)",
+                    "dropRate": 1,
+                    "contentType": "filler",
+                    "lootGroups": [
+                        {
+                            "alias": "Resources",
+                            "dropRate": 1,
+                            "lootDrops": [
+                                {
+                                    "name": "resources",
+                                    "pictureUrl": "images/resources/HO-resources.png",
+                                    "dropRate": 1,
+                                    "amount": 200
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "alias": "Guaranteed slot 2 (Gold)",
+                    "dropRate": 1,
+                    "contentType": "filler",
+                    "lootGroups": [
+                        {
+                            "alias": "Gold",
+                            "dropRate": 1,
+                            "lootDrops": [
+                                {
+                                    "name": "gold",
+                                    "pictureUrl": "images/resources/gold.png",
+                                    "dropRate": 1,
+                                    "amount": 250
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "alias": "Guaranteed slot 3 (Main reward)",
+                    "dropRate": 1,
+                    "lootGroups": [
+                        {
+                            "alias": "Premium account / gold / credits",
+                            "dropRate": 0.8594,
+                            "contentType": "filler",
+                            "lootDrops": [
+                                {
+                                    "name": "days of premium account",
+                                    "pictureUrl": "images/resources/premium-account.png",
+                                    "dropRate": 0.3016,
+                                    "amount": 1
+                                },
+                                {
+                                    "name": "days of premium account",
+                                    "pictureUrl": "images/resources/premium-account.png",
+                                    "dropRate": 0.0873,
+                                    "amount": 3
+                                },
+                                {
+                                    "name": "days of premium account",
+                                    "pictureUrl": "images/resources/premium-account.png",
+                                    "dropRate": 0.0387,
+                                    "amount": 7
+                                },
+                                {
+                                    "name": "gold",
+                                    "pictureUrl": "images/resources/gold.png",
+                                    "dropRate": 0.1745,
+                                    "amount": 250
+                                },
+                                {
+                                    "name": "gold",
+                                    "pictureUrl": "images/resources/gold.png",
+                                    "dropRate": 0.0582,
+                                    "amount": 500
+                                },
+                                {
+                                    "name": "gold",
+                                    "pictureUrl": "images/resources/gold.png",
+                                    "dropRate": 0.0194,
+                                    "amount": 1000
+                                },
+                                {
+                                    "name": "credits",
+                                    "pictureUrl": "images/resources/credits.png",
+                                    "dropRate": 0.233,
+                                    "amount": 100000
+                                },
+                                {
+                                    "name": "credits",
+                                    "pictureUrl": "images/resources/credits.png",
+                                    "dropRate": 0.0873,
+                                    "amount": 500000
+                                }
+                            ]
+                        },
+                        {
+                            "alias": "Low-tier tanks",
+                            "dropRate": 0.1166,
+                            "contentType": "secondary",
+                            "lootDrops": [
+                                {
+                                    "name": "Pz.Kpfw. T 34 747 (r)",
+                                    "displayPriority": 5,
+                                    "pictureUrl": "images/tanks/germany-G202_PzKpfw_T_34_747_r.png",
+                                    "dropRate": 0.06,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 1500
+                                    }
+                                },
+                                {
+                                    "name": "E 10",
+                                    "displayPriority": 5,
+                                    "pictureUrl": "images/tanks/germany-G192_E_10.png",
+                                    "dropRate": 0.06,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 1500
+                                    }
+                                },
+                                {
+                                    "name": "A20",
+                                    "displayPriority": 4,
+                                    "pictureUrl": "images/tanks/uk-GB160_A20.png",
+                                    "dropRate": 0.2453,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 950
+                                    }
+                                },
+                                {
+                                    "name": "T-26A",
+                                    "displayPriority": 3,
+                                    "pictureUrl": "images/tanks/ussr-R241_T_26_76.png",
+                                    "dropRate": 0.3173,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 500
+                                    }
+                                },
+                                {
+                                    "name": "Christie M1921",
+                                    "displayPriority": 2,
+                                    "pictureUrl": "images/tanks/usa-A198_Christie_M1921.png",
+                                    "dropRate": 0.3174,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 500
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "alias": "High-tier tanks",
+                            "dropRate": 0.024,
+                            "contentType": "main",
+                            "lootDrops": [
+                                {
+                                    "name": "FV4602 Victorious",
+                                    "displayPriority": 10,
+                                    "pictureUrl": "images/tanks/uk-GB159_FV4602_Victorious.png",
+                                    "dropRate": 0.0542,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 22500
+                                    }
+                                },
+                                {
+                                    "name": "AMX 29 Bélier",
+                                    "displayPriority": 10,
+                                    "pictureUrl": "images/tanks/france-F147_AMX29_Belier.png",
+                                    "dropRate": 0.0542,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 22500
+                                    }
+                                },
+                                {
+                                    "name": "Donnola",
+                                    "displayPriority": 9,
+                                    "pictureUrl": "images/tanks/italy-It38_Donnola.png",
+                                    "dropRate": 0.2083,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 8825
+                                    }
+                                },
+                                {
+                                    "name": "HWK 40",
+                                    "displayPriority": 9,
+                                    "pictureUrl": "images/tanks/germany-G195_HWK_40.png",
+                                    "dropRate": 0.2083,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 11050
+                                    }
+                                },
+                                {
+                                    "name": "Kolczatka",
+                                    "displayPriority": 9,
+                                    "pictureUrl": "images/tanks/poland-Pl44_Kolczatka.png",
+                                    "dropRate": 0.2083,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 10350
+                                    }
+                                },
+                                {
+                                    "name": "XM94 Shadow",
+                                    "displayPriority": 8,
+                                    "pictureUrl": "images/tanks/usa-A186_XM94_Shadow.png",
+                                    "dropRate": 0.2667,
+                                    "amount": 1,
+                                    "substitute": {
+                                        "name": "gold",
+                                        "pictureUrl": "images/resources/gold.png",
+                                        "amount": 6750
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "alias": "Filler slot 1 (Decorations)",
+                    "dropRate": 0.25,
+                    "contentType": "filler",
+                    "lootGroups": [
+                        {
+                            "alias": "Decorations",
+                            "dropRate": 1,
+                            "lootDrops": [
+                                {
+                                    "name": "decoration",
+                                    "pictureUrl": "images/resources/HO-decoration.png",
+                                    "dropRate": 1,
+                                    "amount": 1
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "alias": "Filler slot 2 (3D attachments)",
+                    "dropRate": 0.06,
+                    "contentType": "filler",
+                    "lootGroups": [
+                        {
+                            "alias": "3D attachments",
+                            "dropRate": 1,
+                            "lootDrops": [
+                                {
+                                    "name": "3D attachment",
+                                    "pictureUrl": "images/resources/3d-attachment.png",
+                                    "dropRate": 1,
+                                    "amount": 1
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "alias": "Filler slot 3 (3D styles)",
+                    "dropRate": 0.05,
+                    "contentType": "filler",
+                    "lootGroups": [
+                        {
+                            "alias": "3D styles",
+                            "dropRate": 1,
+                            "lootDrops": [
+                                {
+                                    "name": "3D style",
+                                    "pictureUrl": "images/resources/3d-style.png",
+                                    "dropRate": 1,
+                                    "amount": 1
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

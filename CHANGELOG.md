@@ -1,3 +1,18 @@
+# v1.3.0
+
+- Add loot table for WoT PC's Holiday Ops 2026 event
+- Add bundles list to loot tables
+    - "Budget" mode purchase modal now lets you quickly select a bundle instead of manually entering a number
+    - If there are no bundles in the loot table, defaults to requiring the manual input like before
+- Add option to open boxes in batches of 1, 5 and 10 in "unlimited" and "budget" modes
+    - Results shown on screen combine all rewards of the same type when more than 1 box is opened at once
+    - In "budget" modes, this also speeds up the auto-opening process
+- Improve duplicate tracking
+    - Results shown on screen now display the picture of the original price with the name of the substitute
+        - Only when opening a single box to avoid aggregation problems
+    - Stats now displays the number of duplicates for a prize in a separate counter
+    - History now displays the name of the original price next to duplicate-compensation rewards
+
 # v1.2.5
 
 - Add loot table for WoT PC's Waffenträger: Genesis event
